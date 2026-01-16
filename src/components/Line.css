@@ -1,0 +1,12 @@
+.Line {
+  position: sticky;
+  z-index: 1000;
+  background-color: brown;
+  height: 5px;
+  bottom: 18%;
+  position: sticky;
+  transform: translateY(-50%);
+  transition: opacity .3s ease-in-out;
+  width: 100%;
+  z-index: 3;   
+}
