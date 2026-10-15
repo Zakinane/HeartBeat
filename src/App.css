@@ -10,11 +10,16 @@
   .title {
     font-size: 56px !important;
   }
+  .title-credit {
+    width: 350px !important;
+  }
 }
-* {
+body {
   background-color: whitesmoke;
   overflow-x: hidden;
 }
 .App {
+  position: absolute;
   flex-direction: column;
+  width: 100vw;
 }
