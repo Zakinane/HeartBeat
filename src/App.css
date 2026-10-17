@@ -1,10 +1,10 @@
 @font-face {
   font-family: stress;
-  src: url(./font/ANUNE___.TTF);
+  src: url("./assets/font/ANUNE___.TTF");
 }
 @font-face {
   font-family: anxiete;
-  src: url(./font/ANUNEDW_.TTF);
+  src: url('./assets/font/ANUNEDW_.TTF');
 }
 @media screen and (max-width: 500px) {
   .title {

@@ -26,4 +26,7 @@
     margin-top: 15px;
     text-align: center;
   }
+  .audio-prompt {
+    cursor: pointer;
+  }
 }

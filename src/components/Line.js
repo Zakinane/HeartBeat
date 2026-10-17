@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./Line.css";
-import heartbeatHospital from "../assets/sfx/heartbeat-beep.mp3";
-import heartbeatEasy from "../assets/sfx/heartbeat-easy.mp3";
+import heartbeatHospital from "../assets/sfx/heartbeat-beep.wav";
+import heartbeatEasy from "../assets/sfx/heartbeat-easy.wav";
 import heartbeatMedium from "../assets/sfx/heartbeat-medium.mp3";
 import heartbeatUndertale from "../assets/sfx/heartbeat-undertale.mp3";
 
@@ -183,7 +183,7 @@ function Line({ bpm = 0 }) {
         <span className="heartbeat-label">HEART RATE</span>
 
         <div className="heartbeat-value">
-          {Math.round(bpm)} <span>BPM</span>
+          {bpm < 0 ? 0 : Math.round(bpm)} <span>BPM</span>
         </div>
       </div>
 
