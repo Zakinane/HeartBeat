@@ -1,0 +1,138 @@
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.heart-scrollbar {
+  position: fixed;
+  top: 15px;
+  right: 8px;
+  width: 36px;
+  height: 100dvh;
+  z-index: 10000;
+}
+
+/* Scrollbar track */
+.heart-scrollbar-track {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Thin red track line */
+.heart-scrollbar-track::before {
+  content: "";
+  position: absolute;
+  top: 45px;
+  bottom: 12px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.heart-scrollbar-thumb {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: #b92f2f;
+
+  font-family: inherit;
+  font-size: 27px;
+  line-height: 1;
+
+  cursor: grab;
+  filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.4));
+
+  touch-action: none;
+}
+
+.heart-scrollbar-thumb:active {
+  cursor: grabbing;
+}
+
+.heart-scrollbar-thumb.is-playing {
+  color: #ff5555;
+  animation: heart-pulse 0.8s infinite alternate;
+  width: 32px;
+  height: 32px;
+  font-size: 27px;
+}
+
+.heart-scrollbar-tooltip {
+  position: absolute;
+  right: 38px;
+  top: 50%;
+  transform: translateY(-50%) translateX(5px);
+
+  width: max-content;
+  padding: 5px 9px;
+
+  border: none;
+  border-radius: 4px;
+  background: #faf9f9;
+  color: rgb(233, 41, 41);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bolder;
+  line-height: normal;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+
+.heart-scrollbar-thumb:hover .heart-scrollbar-tooltip,
+.heart-scrollbar-thumb:focus-visible .heart-scrollbar-tooltip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes heart-pulse {
+  from {
+    filter: drop-shadow(0 0 3px rgba(255, 0, 0, 0.35));
+  }
+
+  to {
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.9));
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .heart-scrollbar-track::before {
+    display: none;
+  }
+  .heart-scrollbar-thumb {
+    width: 50px;
+    height: 50px;
+    font-size: 50px;
+  }
+  .heart-scrollbar-tooltip {
+    display: none;
+  }
+}

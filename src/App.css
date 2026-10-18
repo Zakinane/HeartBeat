@@ -4,7 +4,7 @@
 }
 @font-face {
   font-family: anxiete;
-  src: url('./assets/font/ANUNEDW_.TTF');
+  src: url("./assets/font/ANUNEDW_.TTF");
 }
 @media screen and (max-width: 500px) {
   .title {
@@ -14,6 +14,7 @@
     width: 350px !important;
   }
 }
+
 body {
   background-color: whitesmoke;
   overflow-x: hidden;

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Line from "../components/Line";
-import Warning from "../components/Warning";
 import Space from "../components/Space";
 import Blink from "../components/Blink";
 
@@ -45,7 +44,6 @@ function Main() {
 
   return (
     <div className="Main">
-      <Warning />
       <Line bpm={bpm} />
       <Space heightSize={5000} />
       <Blink speed={1} rate={5} /> 

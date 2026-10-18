@@ -1,0 +1,213 @@
+.Enable {
+  flex-direction: column;
+  background-color: whitesmoke;
+  height: 100vh;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  z-index: 999;
+
+  color: #222;
+  font-family: serif;
+  gap: 12px;
+}
+
+/* Audio prompt */
+.Enable .audio-prompt {
+  cursor: pointer;
+  color: rgb(198, 65, 65);
+}
+
+.Enable .enabled {
+  color: green;
+}
+
+/* Original typography */
+.Enable .title-credit {
+  font-family: serif;
+  font-size: 20px;
+  margin-top: 15px;
+  width: 490px;
+  text-align: center;
+}
+.smaller-text {
+  color: #777;
+}
+
+.Enable .smaller-text {
+  font-family: serif;
+  font-size: 15px;
+  margin-top: 15px;
+  min-width: 370px;
+  text-align: center;
+}
+
+/* Settings layout */
+.Enable .enable-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(490px, 90%);
+  margin-top: 15px;
+}
+
+.Enable .enable-setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.Enable .enable-section-title {
+  font-family: serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+/* Setting rows */
+.Enable .enable-setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+
+  background: transparent;
+  color: rgb(198, 65, 65);
+  border: 1px solid rgba(198, 65, 65, 0.25);
+  border-radius: 4px;
+
+  font-family: serif;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.Enable .enable-setting:hover {
+  background-color: rgba(198, 65, 65, 0.06);
+}
+
+.Enable .enable-setting.enabled {
+  color: green;
+  border-color: rgba(0, 128, 0, 0.35);
+  background-color: rgba(0, 128, 0, 0.04);
+}
+
+/* Icons */
+.Enable .enable-setting-icon {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  font-size: 20px;
+}
+
+/* Setting text */
+.Enable .enable-setting-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.Enable .enable-setting-name {
+  font-family: serif;
+  font-size: 15px;
+}
+
+.Enable .enable-setting-description {
+  font-family: serif;
+  font-size: 12px;
+  color: #777;
+}
+
+/* Toggle switch */
+.Enable .enable-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 18px;
+  border-radius: 20px;
+  background-color: #ccc;
+  transition: background-color 0.2s ease;
+}
+
+.Enable .enable-switch > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: white;
+  transition: transform 0.2s ease;
+}
+
+.Enable .enable-setting.enabled .enable-switch {
+  background-color: green;
+}
+
+.Enable .enable-setting.enabled .enable-switch > span {
+  transform: translateX(16px);
+}
+
+/* Volume */
+.Enable .enable-volume {
+  padding: 4px 12px 0;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.Enable .enable-volume.enabled {
+  opacity: 1;
+}
+
+.Enable .enable-volume label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-family: serif;
+  font-size: 13px;
+}
+
+.Enable .enable-volume input[type="range"] {
+  width: 100%;
+  accent-color: green;
+  cursor: pointer;
+}
+
+.Enable .enable-volume input:disabled {
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (max-width: 500px) {
+  .Enable .smaller-text {
+    min-width: 0;
+    width: 90%;
+    font-size: 13px;
+  }
+
+  .Enable .title-credit {
+    width: 90%;
+    font-size: 18px;
+  }
+
+  .Enable .enable-settings {
+    width: 90%;
+  }
+}

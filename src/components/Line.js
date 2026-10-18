@@ -8,6 +8,7 @@ import heartbeatUndertale from "../assets/sfx/heartbeat-undertale.mp3";
 function Line({ bpm = 0 }) {
   const canvasRef = useRef(null);
   const bpmRef = useRef(bpm);
+  const audioEnabledRef = useRef(false);
 
   const stateRef = useRef({
     drawX: 0,
@@ -154,8 +155,11 @@ function Line({ bpm = 0 }) {
         } else if (beatCycle > state.lastBeatCycle) {
           state.lastBeatCycle = beatCycle;
 
-          const audio = new Audio(heartbeatHospital);
-          audio.play().catch(() => {});
+          if (audioEnabledRef.current) {
+            const audio = new Audio(heartbeatHospital);
+            audio.volume = 0.5;
+            audio.play().catch(() => {});
+          }
         }
       }
 
@@ -174,6 +178,18 @@ function Line({ bpm = 0 }) {
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", resizeCanvas);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleAudioChange = (event) => {
+      audioEnabledRef.current = event.detail.enabled;
+    };
+
+    window.addEventListener("heart-audio-change", handleAudioChange);
+
+    return () => {
+      window.removeEventListener("heart-audio-change", handleAudioChange);
     };
   }, []);
 
